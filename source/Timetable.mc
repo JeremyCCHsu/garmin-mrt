@@ -47,8 +47,9 @@ class Timetable {
         return last == 0 ? "" : (last / 100 % 100).format("%02d") + "/" + (last % 100).format("%02d");
     }
 
-    // Next `count` trains from station `from` towards station `to`.
-    function next(from as Number, to as Number, now as Number, count as Number) as Array<Train> {
+    // Next `count` trains from station `from` in the direction of station `to`;
+    // with `stopping`, only those that call at `to`.
+    function next(from as Number, to as Number, now as Number, count as Number, stopping as Boolean) as Array<Train> {
         var trains = [] as Array<Train>;
         var t = now + 3 * 3600; // +8 h timezone, -5 h service-day start
         var day = t / 86400;
@@ -65,7 +66,7 @@ class Timetable {
             for (var i = 0; i + 2 < s.size() && trains.size() < count; i += 3) {
                 var m = digit(s[i]) * 36 + digit(s[i + 1]);
                 var wait = m + d * 1440 - minute;
-                if (wait >= 0) {
+                if (wait >= 0 && (!stopping || callsAt(s[i + 2], to, to < from))) {
                     trains.add(new Train(wait, m, s[i + 2], endsBefore(s[i + 2], from, to)));
                 }
             }
@@ -80,6 +81,21 @@ class Timetable {
             return (type == '1' || type == '4') && to > 12;
         }
         return type == '4' && to < 11;
+    }
+
+    // Stopping patterns by type; checked against the official timetable data.
+    function callsAt(type as Char, n as Number, northbound as Boolean) as Boolean {
+        switch (type) {
+            case '1': // A1 A3 A8 A12 A13
+                return n == 0 || n == 2 || n == 7 || n == 11 || n == 12;
+            case '2': // the same, A18 and A21
+                return n == 0 || n == 2 || n == 7 || n == 11 || n == 12 || n == 17 || n == 20;
+            case '4': // all stops, but ends at the airport
+                return northbound ? n >= 11 : n <= 12;
+            case '5': // A21 A18 A13 A12, then A9 to A1
+                return n <= 8 || n == 11 || n == 12 || n == 17 || n == 20;
+        }
+        return true;
     }
 
     private function digit(c as Char) as Number {

@@ -33,16 +33,11 @@ class MrtGlance extends WatchUi.GlanceView {
     // "ends at the airport" label here, so those trains are skipped.
     private function row(from as Number, to as Number, label as ResourceId) as String {
         var s = WatchUi.loadResource(label) as String;
-        var shown = 0;
-        if (from != to) {
-            var trains = _timetable.next(from, to, Time.now().value(), 10);
-            for (var i = 0; i < trains.size() && shown < 2; i++) {
-                if (!trains[i].airportOnly) {
-                    s += "  " + trains[i].clock;
-                    shown++;
-                }
-            }
+        var trains = from == to ? [] as Array<Train>
+            : _timetable.next(from, to, Time.now().value(), 2, true);
+        for (var i = 0; i < trains.size(); i++) {
+            s += "  " + trains[i].clock;
         }
-        return shown == 0 ? s + "  --" : s;
+        return trains.size() == 0 ? s + "  --" : s;
     }
 }

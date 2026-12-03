@@ -1,6 +1,7 @@
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.Position;
 import Toybox.System;
 import Toybox.Time;
@@ -8,12 +9,14 @@ import Toybox.Timer;
 import Toybox.WatchUi;
 
 class MrtView extends WatchUi.View {
+    // Pages: nearest station to each of these, the saved routes, then "add route".
     private const DESTINATIONS = [Stations.TAIPEI, Stations.HSR] as Array<Number>;
     private const PURPLE = 0xB070E0;
     private const BLUE = 0x3FA0FF;
     private const GPS_TIMEOUT_MS = 60000; // indoors or underground a fix may never come
 
     private var _page as Number = 0;
+    private var _routes as Array<Array<Number>> = Routes.all();
     private var _station as Number = Stations.LINKOU;
     private var _locating as Boolean = false;
     private var _giveUpAt as Number = 0;
@@ -48,9 +51,55 @@ class MrtView extends WatchUi.View {
         WatchUi.requestUpdate();
     }
 
-    function turnPage() as Void {
-        _page = 1 - _page;
+    function turnPage(step as Number) as Void {
+        _page = (_page + step + pageCount()) % pageCount();
         WatchUi.requestUpdate();
+    }
+
+    private function pageCount() as Number {
+        return DESTINATIONS.size() + _routes.size() + 1;
+    }
+
+    private function onAddPage() as Boolean {
+        return _page == pageCount() - 1;
+    }
+
+    private function onRoutePage() as Boolean {
+        return _page >= DESTINATIONS.size() && !onAddPage();
+    }
+
+    // START button or tap.
+    function select() as Void {
+        if (!onAddPage()) {
+            refresh();
+        } else if (_routes.size() < Routes.MAX) {
+            WatchUi.pushView(Routes.menu(Rez.Strings.PickFrom, _station, null),
+                new OriginDelegate(self), WatchUi.SLIDE_LEFT);
+        }
+    }
+
+    // Hold UP: only saved routes have a menu.
+    function openMenu() as Boolean {
+        if (!onRoutePage()) {
+            return false;
+        }
+        var route = _routes[_page - DESTINATIONS.size()];
+        var menu = new WatchUi.Menu2({:title => Stations.CODES[route[0]] + " - " + Stations.CODES[route[1]]});
+        menu.addItem(new WatchUi.MenuItem(Rez.Strings.DeletePage, null, :delete, null));
+        menu.addItem(new WatchUi.MenuItem(Rez.Strings.Cancel, null, :cancel, null));
+        WatchUi.pushView(menu, new DeleteDelegate(self), WatchUi.SLIDE_LEFT);
+        return true;
+    }
+
+    function showRoute(i as Number) as Void {
+        _routes = Routes.all();
+        _page = DESTINATIONS.size() + i;
+    }
+
+    function deleteRoute() as Void {
+        Routes.remove(_page - DESTINATIONS.size());
+        _routes = Routes.all();
+        _page = 0;
     }
 
     function refresh() as Void {
@@ -120,20 +169,27 @@ class MrtView extends WatchUi.View {
         dc.clear();
         var w = dc.getWidth();
         var h = dc.getHeight();
-        var to = DESTINATIONS[_page];
+        drawPageDots(dc);
+        if (onAddPage()) {
+            drawAddPage(dc);
+            return;
+        }
+        var saved = onRoutePage();
+        var from = saved ? _routes[_page - DESTINATIONS.size()][0] : _station;
+        var to = saved ? _routes[_page - DESTINATIONS.size()][1] : DESTINATIONS[_page];
 
         var clock = System.getClockTime();
         text(dc, w / 2, h * 8 / 100, Graphics.FONT_XTINY, Graphics.COLOR_LT_GRAY,
-            clock.hour.format("%02d") + ":" + clock.min.format("%02d") + "  "
-            + load(_locating ? Rez.Strings.Locating : _source), w * 52 / 100);
+            clock.hour.format("%02d") + ":" + clock.min.format("%02d")
+            + (saved ? "" : "  " + load(_locating ? Rez.Strings.Locating : _source)), w * 52 / 100);
         text(dc, w / 2, h * 17 / 100, Graphics.FONT_SMALL, Graphics.COLOR_WHITE,
-            Stations.CODES[_station] + " " + Stations.name(_station), w * 66 / 100);
+            Stations.CODES[from] + " " + Stations.name(from), w * 66 / 100);
         drawDestination(dc, w / 2, h * 27 / 100, Stations.name(to), w * 74 / 100);
 
-        if (_station == to) {
+        if (from == to) {
             text(dc, w / 2, h / 2, Graphics.FONT_MEDIUM, Graphics.COLOR_LT_GRAY, load(Rez.Strings.Here), w * 80 / 100);
         } else {
-            var trains = _timetable.next(_station, to, Time.now().value(), 3);
+            var trains = _timetable.next(from, to, Time.now().value(), 3, saved);
             for (var i = 0; i < trains.size(); i++) {
                 drawTrain(dc, trains[i], h * (41 + 15 * i) / 100, i == 0);
             }
@@ -142,11 +198,30 @@ class MrtView extends WatchUi.View {
             }
         }
         drawFooter(dc, w / 2, h * 85 / 100, w * 56 / 100);
+    }
 
-        for (var i = 0; i < 2; i++) {
+    // Along the left bezel, so any number of pages clears the train rows.
+    private function drawPageDots(dc as Dc) as Void {
+        var r = dc.getWidth() / 2;
+        var n = pageCount();
+        for (var i = 0; i < n; i++) {
+            var angle = Math.toRadians((i - (n - 1) / 2.0) * 4);
             dc.setColor(i == _page ? Graphics.COLOR_WHITE : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(14, h / 2 - 10 + 20 * i, 5);
+            dc.fillCircle(r - (r - 13) * Math.cos(angle), r + (r - 13) * Math.sin(angle), 5);
         }
+    }
+
+    private function drawAddPage(dc as Dc) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var full = _routes.size() >= Routes.MAX;
+        dc.setColor(full ? Graphics.COLOR_DK_GRAY : Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(w / 2 - 40, h * 36 / 100 - 5, 80, 10);
+        dc.fillRectangle(w / 2 - 5, h * 36 / 100 - 40, 10, 80);
+        text(dc, w / 2, h * 56 / 100, Graphics.FONT_MEDIUM, Graphics.COLOR_WHITE,
+            load(Rez.Strings.AddRoute), w * 80 / 100);
+        text(dc, w / 2, h * 68 / 100, Graphics.FONT_XTINY, Graphics.COLOR_LT_GRAY,
+            load(full ? Rez.Strings.RoutesFull : Rez.Strings.PressStart), w * 80 / 100);
     }
 
     // Arrow is drawn, not typed: not every system font has the glyph.
@@ -233,17 +308,21 @@ class MrtDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onNextPage() as Boolean {
-        _view.turnPage();
+        _view.turnPage(1);
         return true;
     }
 
     function onPreviousPage() as Boolean {
-        _view.turnPage();
+        _view.turnPage(-1);
         return true;
     }
 
     function onSelect() as Boolean {
-        _view.refresh();
+        _view.select();
         return true;
+    }
+
+    function onMenu() as Boolean {
+        return _view.openMenu();
     }
 }

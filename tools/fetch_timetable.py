@@ -78,7 +78,25 @@ def encode(trains):
 
 
 def get(station, date):
-    return [encode(d) for d in parse(fetch(station, date), f"{station} {date}")]
+    return parse(fetch(station, date), f"{station} {date}")
+
+
+def fix_mislabelled(table):
+    """Relabel "commuter" trains that skip the next station as type 2.
+
+    The site marks the first northbound train (A22 05:33) as an all-stops
+    commuter, yet it runs A22-A21-A18-A13 and is an express from A13 on. The
+    watch relies on the type to know where a train stops. Works back from the
+    destination so that the correction carries to every earlier station.
+    """
+    last = len(table) - 1
+    for direction, step, order in ((0, -1, range(2, last + 1)),
+                                   (1, 1, range(last - 2, -1, -1))):
+        for n in order:
+            ahead = [m for m, kind in table[n + step][direction] if kind == "3"]
+            table[n][direction] = [
+                (m, "2" if kind == "3" and not any(0 < a - m <= 12 for a in ahead) else kind)
+                for m, kind in table[n][direction]]
 
 
 def build(start, days):
@@ -92,6 +110,8 @@ def build(start, days):
         key = json.dumps(probe)
         if key not in by_probe:
             table = [probe.get(s) or get(s, date) for s in STATIONS]
+            fix_mislabelled(table)
+            table = [[encode(d) for d in pair] for pair in table]
             for s, (up, down) in zip(STATIONS, table):
                 if (s != "A1" and len(up) < 90) or (s != "A22" and len(down) < 90):
                     raise ValueError(f"{s} {date}: suspiciously few trains")

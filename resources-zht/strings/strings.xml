@@ -42,4 +42,11 @@
     <string id="Updated">已更新，至</string>
     <string id="ShortTaipei" scope="glance">台北</string>
     <string id="ShortHsr" scope="glance">高鐵</string>
+    <string id="AddRoute">新增起訖站</string>
+    <string id="PressStart">按 START 選擇</string>
+    <string id="RoutesFull">已滿，請先刪除一頁</string>
+    <string id="PickFrom">起站</string>
+    <string id="PickTo">訖站</string>
+    <string id="DeletePage">刪除此頁</string>
+    <string id="Cancel">取消</string>
 </strings>

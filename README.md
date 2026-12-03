@@ -2,7 +2,9 @@
 
 Shows the next three trains from the closest station (Linkou if there is no position).
 Page 1: to Taipei Main Station. Page 2: to Taoyuan HSR. Swipe or UP/DOWN to switch,
-START to refresh position and timetable. English and Traditional Chinese, following the watch language.
+START to refresh position and timetable.
+The last page adds a route: START, pick the origin, pick the destination. Each route (up to 8) gets
+its own page, lists only trains that stop at the destination, and stays until deleted (hold UP on it). English and Traditional Chinese, following the watch language.
 
 Purple bar = express, blue bar = local. An orange **Airport / 到機場** label means the
 train ends at the airport and does *not* reach the page's destination.

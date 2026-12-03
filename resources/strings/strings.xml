@@ -42,4 +42,11 @@
     <string id="Updated">Updated, to</string>
     <string id="ShortTaipei" scope="glance">Taipei</string>
     <string id="ShortHsr" scope="glance">HSR</string>
+    <string id="AddRoute">Add route</string>
+    <string id="PressStart">Press START</string>
+    <string id="RoutesFull">Full: delete a page first</string>
+    <string id="PickFrom">From</string>
+    <string id="PickTo">To</string>
+    <string id="DeletePage">Delete this page</string>
+    <string id="Cancel">Cancel</string>
 </strings>
