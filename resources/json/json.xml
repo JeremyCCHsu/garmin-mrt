@@ -1,0 +1,4 @@
+<resources>
+    <jsonData id="SeedIndex" filename="seed_index.json"/>
+    <jsonData id="SeedSchedules" filename="seed_schedules.json"/>
+</resources>

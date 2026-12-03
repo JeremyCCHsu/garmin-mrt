@@ -1,0 +1,32 @@
+name: Update timetable
+on:
+  schedule:
+    - cron: "17 19 * * *" # 03:17 Taipei, after the last train
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: timetable
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # Fails, leaving the published data untouched, if the site layout changes.
+      - run: python3 tools/fetch_timetable.py --days 14 --out docs
+      # The daily commit also stops GitHub disabling the schedule after 60 idle days.
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add docs
+          git commit -m "Update timetable" || true
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4

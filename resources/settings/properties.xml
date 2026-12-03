@@ -1,0 +1,4 @@
+<properties>
+    <!-- HTTPS folder holding index.json, no trailing slash. Empty = use bundled timetable only. -->
+    <property id="BaseUrl" type="string"></property>
+</properties>
