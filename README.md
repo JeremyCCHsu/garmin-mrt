@@ -27,7 +27,10 @@ Times are scheduled, not live.
 Copy `bin/mrt.prg` to `GARMIN/Apps/` over USB (macOS needs an MTP tool such as OpenMTP).
 `make test` runs the unit tests in the simulator; `make seed` refreshes the bundled timetable.
 
-## Turn on daily updates (once)
+## Daily updates
+
+Already on for this repository: https://jeremycchsu.github.io/garmin-mrt/index.json
+To host your own copy:
 
 1. Push this folder to a **public** GitHub repository (free Pages needs public).
 2. Settings > Pages > Source: **GitHub Actions**. Then Actions > Update timetable > Run workflow.
