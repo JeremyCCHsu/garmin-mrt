@@ -1,5 +1,5 @@
 <strings>
-    <string id="AppName">機場捷運</string>
+    <string id="AppName" scope="glance">機場捷運</string>
     <string id="BaseUrlTitle">時刻表網址</string>
     <string id="Express">直達</string>
     <string id="Commuter">普通</string>
@@ -14,26 +14,32 @@
     <string id="SyncFailed">更新失敗</string>
     <string id="Estimated">推估班次，請更新</string>
     <string id="ValidTo">有效至</string>
-    <string id="S_A1">台北車站</string>
-    <string id="S_A2">三重</string>
-    <string id="S_A3">新北產業園區</string>
-    <string id="S_A4">新莊副都心</string>
-    <string id="S_A5">泰山</string>
-    <string id="S_A6">泰山貴和</string>
-    <string id="S_A7">體育大學</string>
-    <string id="S_A8">長庚醫院</string>
-    <string id="S_A9">林口</string>
-    <string id="S_A10">山鼻</string>
-    <string id="S_A11">坑口</string>
-    <string id="S_A12">機場第一航廈</string>
-    <string id="S_A13">機場第二航廈</string>
-    <string id="S_A14a">機場旅館</string>
-    <string id="S_A15">大園</string>
-    <string id="S_A16">橫山</string>
-    <string id="S_A17">領航</string>
-    <string id="S_A18">高鐵桃園站</string>
-    <string id="S_A19">桃園體育園區</string>
-    <string id="S_A20">興南</string>
-    <string id="S_A21">環北</string>
-    <string id="S_A22">老街溪</string>
+    <string id="S_A1" scope="glance">台北車站</string>
+    <string id="S_A2" scope="glance">三重</string>
+    <string id="S_A3" scope="glance">新北產業園區</string>
+    <string id="S_A4" scope="glance">新莊副都心</string>
+    <string id="S_A5" scope="glance">泰山</string>
+    <string id="S_A6" scope="glance">泰山貴和</string>
+    <string id="S_A7" scope="glance">體育大學</string>
+    <string id="S_A8" scope="glance">長庚醫院</string>
+    <string id="S_A9" scope="glance">林口</string>
+    <string id="S_A10" scope="glance">山鼻</string>
+    <string id="S_A11" scope="glance">坑口</string>
+    <string id="S_A12" scope="glance">機場第一航廈</string>
+    <string id="S_A13" scope="glance">機場第二航廈</string>
+    <string id="S_A14a" scope="glance">機場旅館</string>
+    <string id="S_A15" scope="glance">大園</string>
+    <string id="S_A16" scope="glance">橫山</string>
+    <string id="S_A17" scope="glance">領航</string>
+    <string id="S_A18" scope="glance">高鐵桃園站</string>
+    <string id="S_A19" scope="glance">桃園體育園區</string>
+    <string id="S_A20" scope="glance">興南</string>
+    <string id="S_A21" scope="glance">環北</string>
+    <string id="S_A22" scope="glance">老街溪</string>
+    <string id="GpsOk">已定位</string>
+    <string id="GpsLast">上次位置</string>
+    <string id="GpsNone">無定位</string>
+    <string id="Updated">已更新，至</string>
+    <string id="ShortTaipei" scope="glance">台北</string>
+    <string id="ShortHsr" scope="glance">高鐵</string>
 </strings>

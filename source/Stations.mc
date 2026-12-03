@@ -1,6 +1,8 @@
 import Toybox.Lang;
+import Toybox.Position;
 import Toybox.WatchUi;
 
+(:glance)
 module Stations {
     // Indexes into the A1..A22 order used everywhere (A14a sits after A13).
     const TAIPEI = 0;
@@ -45,6 +47,15 @@ module Stations {
             Rez.Strings.S_A21, Rez.Strings.S_A22
         ];
         return WatchUi.loadResource(ids[n]) as String;
+    }
+
+    function hasPosition(info as Position.Info) as Boolean {
+        return info.position != null && info.accuracy != Position.QUALITY_NOT_AVAILABLE;
+    }
+
+    function fromInfo(info as Position.Info) as Number {
+        var position = info.position;
+        return position != null && hasPosition(info) ? nearest(position.toDegrees()) : LINKOU;
     }
 
     // Closest station, or Linkou when the position is unknown or > ~100 km away.

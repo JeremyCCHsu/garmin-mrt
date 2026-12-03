@@ -1,5 +1,5 @@
 <strings>
-    <string id="AppName">Airport MRT</string>
+    <string id="AppName" scope="glance">Airport MRT</string>
     <string id="BaseUrlTitle">Timetable URL</string>
     <string id="Express">Express</string>
     <string id="Commuter">Local</string>
@@ -9,31 +9,37 @@
     <string id="Min">min</string>
     <string id="Here">You are here</string>
     <string id="NoTrains">No timetable</string>
-    <string id="Locating">Locating...</string>
+    <string id="Locating">GPS...</string>
     <string id="Syncing">Updating...</string>
     <string id="SyncFailed">Update failed</string>
     <string id="Estimated">Estimated - update needed</string>
     <string id="ValidTo">Valid to</string>
-    <string id="S_A1">Taipei Main Station</string>
-    <string id="S_A2">Sanchong</string>
-    <string id="S_A3">New Taipei Ind. Park</string>
-    <string id="S_A4">Xinzhuang Fuduxin</string>
-    <string id="S_A5">Taishan</string>
-    <string id="S_A6">Taishan Guihe</string>
-    <string id="S_A7">Nat'l Sport Univ.</string>
-    <string id="S_A8">Chang Gung Hospital</string>
-    <string id="S_A9">Linkou</string>
-    <string id="S_A10">Shanbi</string>
-    <string id="S_A11">Kengkou</string>
-    <string id="S_A12">Airport Terminal 1</string>
-    <string id="S_A13">Airport Terminal 2</string>
-    <string id="S_A14a">Airport Hotel</string>
-    <string id="S_A15">Dayuan</string>
-    <string id="S_A16">Hengshan</string>
-    <string id="S_A17">Linghang</string>
-    <string id="S_A18">Taoyuan HSR</string>
-    <string id="S_A19">Taoyuan Sports Park</string>
-    <string id="S_A20">Xingnan</string>
-    <string id="S_A21">Huanbei</string>
-    <string id="S_A22">Laojie River</string>
+    <string id="S_A1" scope="glance">Taipei Main Station</string>
+    <string id="S_A2" scope="glance">Sanchong</string>
+    <string id="S_A3" scope="glance">New Taipei Ind. Park</string>
+    <string id="S_A4" scope="glance">Xinzhuang Fuduxin</string>
+    <string id="S_A5" scope="glance">Taishan</string>
+    <string id="S_A6" scope="glance">Taishan Guihe</string>
+    <string id="S_A7" scope="glance">Nat'l Sport Univ.</string>
+    <string id="S_A8" scope="glance">Chang Gung Hospital</string>
+    <string id="S_A9" scope="glance">Linkou</string>
+    <string id="S_A10" scope="glance">Shanbi</string>
+    <string id="S_A11" scope="glance">Kengkou</string>
+    <string id="S_A12" scope="glance">Airport Terminal 1</string>
+    <string id="S_A13" scope="glance">Airport Terminal 2</string>
+    <string id="S_A14a" scope="glance">Airport Hotel</string>
+    <string id="S_A15" scope="glance">Dayuan</string>
+    <string id="S_A16" scope="glance">Hengshan</string>
+    <string id="S_A17" scope="glance">Linghang</string>
+    <string id="S_A18" scope="glance">Taoyuan HSR</string>
+    <string id="S_A19" scope="glance">Taoyuan Sports Park</string>
+    <string id="S_A20" scope="glance">Xingnan</string>
+    <string id="S_A21" scope="glance">Huanbei</string>
+    <string id="S_A22" scope="glance">Laojie River</string>
+    <string id="GpsOk">GPS OK</string>
+    <string id="GpsLast">Last fix</string>
+    <string id="GpsNone">No GPS</string>
+    <string id="Updated">Updated, to</string>
+    <string id="ShortTaipei" scope="glance">Taipei</string>
+    <string id="ShortHsr" scope="glance">HSR</string>
 </strings>

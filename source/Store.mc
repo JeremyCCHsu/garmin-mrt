@@ -9,7 +9,7 @@ import Toybox.Time;
 //   "synced"     last successful download (epoch seconds)
 //   "have"       ids of the schedules completely stored
 //   "<id>.<n>"   [up, down] strings for station n; format: tools/fetch_timetable.py
-(:background)
+(:background, :glance)
 module Store {
     const STATION_COUNT = 22;
 

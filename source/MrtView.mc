@@ -11,12 +11,16 @@ class MrtView extends WatchUi.View {
     private const DESTINATIONS = [Stations.TAIPEI, Stations.HSR] as Array<Number>;
     private const PURPLE = 0xB070E0;
     private const BLUE = 0x3FA0FF;
+    private const GPS_TIMEOUT_MS = 60000; // indoors or underground a fix may never come
 
     private var _page as Number = 0;
     private var _station as Number = Stations.LINKOU;
     private var _locating as Boolean = false;
+    private var _giveUpAt as Number = 0;
+    private var _source as ResourceId = Rez.Strings.GpsNone;
     private var _sync as Sync?;
     private var _syncFailed as Boolean = false;
+    private var _updated as Boolean = false;
     private var _timetable as Timetable = new Timetable();
     private var _timer as Timer.Timer = new Timer.Timer();
 
@@ -34,11 +38,13 @@ class MrtView extends WatchUi.View {
 
     function onHide() as Void {
         _timer.stop();
-        Position.enableLocationEvents(Position.LOCATION_DISABLE, method(:onPosition));
-        _locating = false;
+        stopLocating();
     }
 
     function onTick() as Void {
+        if (_locating && System.getTimer() - _giveUpAt >= 0) {
+            stopLocating();
+        }
         WatchUi.requestUpdate();
     }
 
@@ -61,21 +67,31 @@ class MrtView extends WatchUi.View {
     // --- location: last known position at once, then one fresh GPS fix ---
 
     private function locate() as Void {
-        usePosition(Position.getInfo());
+        fallBack(Position.getInfo());
         _locating = true;
+        _giveUpAt = System.getTimer() + GPS_TIMEOUT_MS;
         Position.enableLocationEvents(Position.LOCATION_ONE_SHOT, method(:onPosition));
+    }
+
+    private function stopLocating() as Void {
+        _locating = false;
+        Position.enableLocationEvents(Position.LOCATION_DISABLE, method(:onPosition));
     }
 
     function onPosition(info as Position.Info) as Void {
         _locating = false;
-        usePosition(info);
+        fallBack(info);
+        if (Stations.hasPosition(info) && info.accuracy != Position.QUALITY_LAST_KNOWN) {
+            _source = Rez.Strings.GpsOk;
+        }
         WatchUi.requestUpdate();
     }
 
-    private function usePosition(info as Position.Info) as Void {
-        var position = info.position;
-        if (position != null && info.accuracy != Position.QUALITY_NOT_AVAILABLE) {
-            _station = Stations.nearest(position.toDegrees());
+    // Without a fresh fix, say which station we are assuming and why.
+    private function fallBack(info as Position.Info) as Void {
+        if (Stations.hasPosition(info)) {
+            _station = Stations.fromInfo(info);
+            _source = Rez.Strings.GpsLast;
         }
     }
 
@@ -93,6 +109,7 @@ class MrtView extends WatchUi.View {
     function onSynced(ok as Boolean) as Void {
         _sync = null;
         _syncFailed = !ok;
+        _updated = ok;
         reload();
     }
 
@@ -107,7 +124,8 @@ class MrtView extends WatchUi.View {
 
         var clock = System.getClockTime();
         text(dc, w / 2, h * 8 / 100, Graphics.FONT_XTINY, Graphics.COLOR_LT_GRAY,
-            clock.hour.format("%02d") + ":" + clock.min.format("%02d"), w * 30 / 100);
+            clock.hour.format("%02d") + ":" + clock.min.format("%02d") + "  "
+            + load(_locating ? Rez.Strings.Locating : _source), w * 52 / 100);
         text(dc, w / 2, h * 17 / 100, Graphics.FONT_SMALL, Graphics.COLOR_WHITE,
             Stations.CODES[_station] + " " + Stations.name(_station), w * 66 / 100);
         drawDestination(dc, w / 2, h * 27 / 100, Stations.name(to), w * 74 / 100);
@@ -179,10 +197,8 @@ class MrtView extends WatchUi.View {
         } else if (_syncFailed) {
             color = Graphics.COLOR_ORANGE;
             message = load(Rez.Strings.SyncFailed);
-        } else if (_locating) {
-            message = load(Rez.Strings.Locating);
         } else if (_timetable.validTo().length() > 0) {
-            message = load(Rez.Strings.ValidTo) + " " + _timetable.validTo();
+            message = load(_updated ? Rez.Strings.Updated : Rez.Strings.ValidTo) + " " + _timetable.validTo();
         }
         text(dc, x, y, Graphics.FONT_XTINY, color, message, maxWidth);
     }

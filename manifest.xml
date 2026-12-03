@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-    <iq:application id="4a75fb2f-0362-412b-9c89-3b948859ce34" type="watch-app" name="@Strings.AppName" entry="MrtApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="5.2.0" version="1.0.0">
+    <iq:application id="81ba3313-bba6-4473-bdf2-2ed7e473ee08" type="watch-app" name="@Strings.AppName" entry="MrtApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="5.2.0" version="1.1.0">
         <iq:products>
             <iq:product id="fr965"/>
         </iq:products>

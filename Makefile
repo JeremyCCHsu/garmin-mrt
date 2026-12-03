@@ -4,9 +4,9 @@ MONKEYC = "$(SDK)/bin/monkeyc" -f monkey.jungle -d fr965 -y $(KEY) -w -l 2
 
 .PHONY: build run test seed
 build: $(KEY)
-	$(MONKEYC) -r -o bin/mrt.prg
+	$(MONKEYC) -r -o bin/airmrt.prg
 run: build
-	open -a "$(SDK)/bin/ConnectIQ.app" && sleep 5 && "$(SDK)/bin/monkeydo" bin/mrt.prg fr965
+	open -a "$(SDK)/bin/ConnectIQ.app" && sleep 5 && "$(SDK)/bin/monkeydo" bin/airmrt.prg fr965
 test: $(KEY)
 	$(MONKEYC) -t -o bin/mrt-test.prg
 	open -a "$(SDK)/bin/ConnectIQ.app" && sleep 5 && "$(SDK)/bin/monkeydo" bin/mrt-test.prg fr965 -t | tee bin/test.log; grep -q "^PASSED" bin/test.log

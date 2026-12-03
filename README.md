@@ -8,6 +8,11 @@ Purple bar = express, blue bar = local. An orange **Airport / 到機場** label 
 train ends at the airport and does *not* reach the page's destination.
 Times are scheduled, not live.
 
+The top line shows where the station came from: GPS OK, Last fix (no new fix within 60 s) or
+No GPS (Linkou). The bottom line is only about the timetable.
+
+The app also has a glance; it lists only trains that reach the named destination.
+
 ## How it works
 
     tymetro.com.tw --(daily GitHub Action)--> GitHub Pages --(Garmin Connect on phone)--> watch
@@ -22,9 +27,9 @@ Times are scheduled, not live.
 
 ## Install on the watch
 
-    make build          # creates bin/mrt.prg (and a signing key if there is none)
+    make build          # creates bin/airmrt.prg (and a signing key if there is none)
 
-Copy `bin/mrt.prg` to `GARMIN/Apps/` over USB (macOS needs an MTP tool such as OpenMTP).
+Copy `bin/airmrt.prg` to `GARMIN/Apps/` over USB (macOS needs an MTP tool such as OpenMTP).
 `make test` runs the unit tests in the simulator; `make seed` refreshes the bundled timetable.
 
 ## Daily updates

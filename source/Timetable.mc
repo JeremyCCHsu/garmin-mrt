@@ -2,6 +2,7 @@ import Toybox.Lang;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
 
+(:glance)
 class Train {
     var wait as Number;       // minutes from now
     var clock as String;      // "HH:MM", Taipei time
@@ -19,6 +20,7 @@ class Train {
 
 // A service day runs 05:00-05:00 Taipei time, whatever timezone the watch is
 // in, so trains after midnight belong to the previous date as on the website.
+(:glance)
 class Timetable {
     var estimated as Boolean = false; // today's date is not covered by our data
 

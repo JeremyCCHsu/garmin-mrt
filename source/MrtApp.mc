@@ -5,7 +5,7 @@ import Toybox.System;
 import Toybox.Time;
 import Toybox.WatchUi;
 
-(:background)
+(:background, :glance)
 class MrtApp extends Application.AppBase {
     private var _view as MrtView?;
 
@@ -19,6 +19,10 @@ class MrtApp extends Application.AppBase {
         var view = new MrtView();
         _view = view;
         return [view, new MrtDelegate(view)];
+    }
+
+    function getGlanceView() as [WatchUi.GlanceView] or [WatchUi.GlanceView, WatchUi.GlanceViewDelegate] or Null {
+        return [new MrtGlance()];
     }
 
     function getServiceDelegate() as [System.ServiceDelegate] {
